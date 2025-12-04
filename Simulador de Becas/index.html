@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador de Becas - Bootcamp Full Stack Python</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Estilos personalizados -->
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+    <!-- Encabezado principal -->
+    <header class="bg-primary text-white py-5 mb-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center">
+                    <h1 class="display-4 fw-bold mb-3">🎓 Simulador de Becas</h1>
+                    <p class="lead mb-0">
+                        Descubre si calificas para obtener una beca o descuento en nuestro Bootcamp Full Stack Python.
+                        Ingresa tus datos y conoce el precio final que pagarías con tu beca aplicada.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Contenido principal -->
+    <main class="container mb-5">
+        <div class="row">
+            <!-- Formulario -->
+            <div class="col-lg-6 mb-4">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-light">
+                        <h2 class="h4 mb-0">📝 Ingresa tus datos</h2>
+                    </div>
+                    <div class="card-body">
+                        <form id="formularioBecas" novalidate>
+                            <!-- Campo Edad -->
+                            <div class="mb-3">
+                                <label for="edad" class="form-label fw-semibold">Edad</label>
+                                <input 
+                                    type="number" 
+                                    class="form-control" 
+                                    id="edad" 
+                                    name="edad"
+                                    min="16" 
+                                    max="100" 
+                                    required
+                                    placeholder="Ej: 23"
+                                >
+                                <div class="invalid-feedback">
+                                    Por favor ingresa una edad válida (entre 16 y 100 años).
+                                </div>
+                            </div>
+
+                            <!-- Campo Puntaje de Prueba -->
+                            <div class="mb-3">
+                                <label for="puntaje" class="form-label fw-semibold">Puntaje de Prueba</label>
+                                <input 
+                                    type="number" 
+                                    class="form-control" 
+                                    id="puntaje" 
+                                    name="puntaje"
+                                    min="0" 
+                                    max="100" 
+                                    required
+                                    placeholder="Ej: 85 (de 0 a 100)"
+                                >
+                                <div class="invalid-feedback">
+                                    Por favor ingresa un puntaje válido (entre 0 y 100).
+                                </div>
+                            </div>
+
+                            <!-- Situación Laboral -->
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold">Situación Laboral</label>
+                                <div class="form-check">
+                                    <input 
+                                        class="form-check-input" 
+                                        type="radio" 
+                                        name="situacionLaboral" 
+                                        id="trabajando" 
+                                        value="trabajando"
+                                        required
+                                    >
+                                    <label class="form-check-label" for="trabajando">
+                                        💼 Trabajando
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input 
+                                        class="form-check-input" 
+                                        type="radio" 
+                                        name="situacionLaboral" 
+                                        id="cesante" 
+                                        value="cesante"
+                                        required
+                                    >
+                                    <label class="form-check-label" for="cesante">
+                                        🔄 Cesante
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input 
+                                        class="form-check-input" 
+                                        type="radio" 
+                                        name="situacionLaboral" 
+                                        id="estudiante" 
+                                        value="estudiante"
+                                        required
+                                    >
+                                    <label class="form-check-label" for="estudiante">
+                                        📚 Estudiante
+                                    </label>
+                                </div>
+                                <div class="invalid-feedback d-block">
+                                    Por favor selecciona tu situación laboral.
+                                </div>
+                            </div>
+
+                            <!-- Botón de envío -->
+                            <button type="submit" class="btn btn-primary btn-lg w-100">
+                                🚀 Calcular mi Beca
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sección de Resultados -->
+            <div class="col-lg-6">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-light">
+                        <h2 class="h4 mb-0">✨ Resultados</h2>
+                    </div>
+                    <div class="card-body">
+                        <div id="mensajeInicial" class="text-center text-muted py-5">
+                            <p class="mb-0">Aquí verás tus resultados después de completar el formulario.</p>
+                        </div>
+                        
+                        <div id="resultados" class="d-none">
+                            <!-- Los resultados se mostrarán aquí dinámicamente -->
+                        </div>
+
+                        <div id="mensajeError" class="alert alert-danger d-none" role="alert">
+                            <!-- Los mensajes de error se mostrarán aquí -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Pie de página -->
+    <footer class="bg-dark text-white py-4 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center">
+                    <p class="mb-0">
+                        <strong>Simulador de Becas</strong> | Bootcamp Full Stack Python | Instructor Felipe Cuevas
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- JavaScript personalizado -->
+    <script src="js/funcionalidades.js"></script>
+</body>
+</html>
+
